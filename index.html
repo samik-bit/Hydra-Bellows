@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1320: Hydra Bellows — Braided Aqueduct Forge</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar" aria-label="Game Status HUD">
+      <div class="hud-brand">
+        <span class="badge-code">G1320</span>
+        <div class="brand-text">
+          <h1>HYDRA BELLOWS</h1>
+          <span id="hudLevelTitle" class="level-subtitle">Level 1: Calm Confluence</span>
+        </div>
+      </div>
+
+      <div class="hud-meters">
+        <div class="meter-group">
+          <div class="meter-label">
+            <span>FORGE EQUILIBRIUM</span>
+            <strong id="hudSustainText">0.0s / 24.0s</strong>
+          </div>
+          <div class="meter-track sustain-track">
+            <div id="hudSustainFill" class="meter-fill sustain-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="meter-group">
+          <div class="meter-label">
+            <span id="hudBladderName">BLADDER A</span>
+            <strong id="hudBladderText">100%</strong>
+          </div>
+          <div class="meter-track bladder-track">
+            <div id="hudBladderFill" class="meter-fill bladder-fill" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="meter-group compact">
+          <div class="meter-label">
+            <span>HEARTHS LIT</span>
+            <strong id="hudHearthsStatus">0 / 2</strong>
+          </div>
+          <div id="hudHearthPips" class="hearth-pips"></div>
+        </div>
+
+        <div class="meter-group compact">
+          <div class="meter-label">
+            <span>REBOUNDS</span>
+            <strong id="hudReboundStats">0 hits · x0</strong>
+          </div>
+          <div id="hudStatusPill" class="status-pill">INDIRECT ONLY</div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btnAudio" class="btn-icon" title="Toggle Sound (M)" aria-label="Toggle Sound">🔊</button>
+        <button id="btnRestart" class="btn-secondary" title="Instant Restart (R)">Restart (R)</button>
+        <button id="btnMenu" class="btn-secondary" title="Levels &amp; Pause (Esc)">Levels</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" width="1120" height="640"></canvas>
+
+      <div id="guideBanner" class="guide-banner hidden" role="status">
+        <span class="guide-tag">AQUEDUCT GUIDE</span>
+        <span id="guideBannerText">Hold Left Click or Space to compress air bladder, aim at angled bronze bumpers, and feed hearths via indirect rebounds!</span>
+      </div>
+
+      <!-- Main Menu / Level Select Overlay -->
+      <section id="overlayMenu" class="overlay-card" aria-label="Level Select">
+        <div class="overlay-header">
+          <span class="badge-code">G1320 · BRAIDED DELTA AQUEDUCTS</span>
+          <h2>HYDRA BELLOWS</h2>
+          <p class="overlay-lead">
+            Compress hydraulic air bladders feeding confluent-canal bellows. Sustain all linked forge hearths
+            using <strong>only indirect rebounds</strong> off angled bumper walls while avoiding silted floodgate locks.
+          </p>
+        </div>
+
+        <div class="rules-strip">
+          <div class="rule-chip"><strong>1. Compress</strong> Hold Mouse / Space to pressurize bladder</div>
+          <div class="rule-chip"><strong>2. Rebound</strong> Direct shots bounce off shields (1+ bounce required)</div>
+          <div class="rule-chip"><strong>3. Sustain</strong> Keep all linked hearths &ge; 45&deg;C until equilibrium fills</div>
+          <div class="rule-chip"><strong>4. Avoid Silt</strong> Floodgate locks clog pulses &amp; drain reserve</div>
+        </div>
+
+        <div id="levelGrid" class="level-grid"></div>
+
+        <div class="overlay-footer">
+          <button id="btnPlaySelected" class="btn-primary">Launch Selected Stage</button>
+          <span class="hint-text">Keys: W/S or Mouse Aim · Space/Click Fire · Q/E Switch Bladder · A/D Rotate Vanes · R Restart</span>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="overlayPause" class="overlay-card compact hidden" aria-label="Paused">
+        <h2>BELLOWS PAUSED</h2>
+        <p id="pauseStageDesc" class="overlay-lead"></p>
+        <div class="overlay-actions">
+          <button id="btnResume" class="btn-primary">Resume Forge</button>
+          <button id="btnPauseRestart" class="btn-secondary">Restart Stage (R)</button>
+          <button id="btnPauseLevels" class="btn-secondary">Level Select</button>
+        </div>
+      </section>
+
+      <!-- Win Overlay -->
+      <section id="overlayWin" class="overlay-card compact hidden" aria-label="Stage Cleared">
+        <span class="badge-code success">EQUILIBRIUM SUSTAINED</span>
+        <h2 id="winTitle">STAGE COMPLETE</h2>
+        <p id="winSummary" class="overlay-lead"></p>
+        <div id="winStats" class="result-stats"></div>
+        <div class="overlay-actions">
+          <button id="btnNextLevel" class="btn-primary">Next Aqueduct Stage</button>
+          <button id="btnWinReplay" class="btn-secondary">Replay (R)</button>
+          <button id="btnWinLevels" class="btn-secondary">Level Select</button>
+        </div>
+      </section>
+
+      <!-- Lose Overlay -->
+      <section id="overlayLose" class="overlay-card compact hidden" aria-label="Forge Extinguished">
+        <span class="badge-code danger">THERMAL COLLAPSE</span>
+        <h2 id="loseTitle">HEARTH EXTINGUISHED</h2>
+        <p id="loseSummary" class="overlay-lead"></p>
+        <div id="loseStats" class="result-stats"></div>
+        <div class="overlay-actions">
+          <button id="btnLoseRetry" class="btn-primary">Instant Restart (R)</button>
+          <button id="btnLoseLevels" class="btn-secondary">Level Select</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls-bar">
+      <span><strong>Aim:</strong> Mouse / W S / &uarr; &darr;</span>
+      <span><strong>Compress &amp; Fire:</strong> Hold Left Click / Space</span>
+      <span><strong>Switch Bladder:</strong> Q / E / Tab</span>
+      <span><strong>Rotate Vanes:</strong> A / D / Right Click</span>
+      <span><strong>Restart:</strong> R</span>
+      <span><strong>Sound:</strong> M</span>
+    </footer>
+  </div>
+
+  <!-- Core & Math -->
+  <script defer src="js/constants.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/physics.js"></script>
+  <!-- World & Entities -->
+  <script defer src="js/entities/conduit.js"></script>
+  <script defer src="js/entities/bladder.js"></script>
+  <script defer src="js/entities/pulse.js"></script>
+  <script defer src="js/entities/wall.js"></script>
+  <script defer src="js/entities/hearth.js"></script>
+  <script defer src="js/entities/floodgate.js"></script>
+  <!-- FX & Audio -->
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/audio.js"></script>
+  <!-- Levels -->
+  <script defer src="js/levels/level1.js"></script>
+  <script defer src="js/levels/level2.js"></script>
+  <script defer src="js/levels/level3.js"></script>
+  <script defer src="js/levels/level4.js"></script>
+  <script defer src="js/levels/level5.js"></script>
+  <script defer src="js/levels/registry.js"></script>
+  <!-- Rendering, HUD, Engine -->
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/hud.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
