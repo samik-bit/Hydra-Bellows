@@ -30,18 +30,21 @@
       { id: 'l3_j_bot', x: 540, y: 495, radius: 26, boostMultiplier: 1.55 }
     ],
     walls: [
-      { id: 'l3_top', kind: 'brass', cx: 400, cy: 70, length: 220, angle: 0.2 },
-      { id: 'l3_bot', kind: 'brass', cx: 400, cy: 570, length: 220, angle: -0.2 },
+      { id: 'l3_top', kind: 'brass', cx: 380, cy: 70, length: 220, angle: 0.18 },
+      { id: 'l3_bot', kind: 'brass', cx: 380, cy: 570, length: 220, angle: -0.18 },
+      { id: 'l3_vane_top', kind: 'vane', cx: 590, cy: 235, length: 105, angle: 0.45, rotatable: true, minAngle: -0.95, maxAngle: 0.95 },
+      { id: 'l3_vane_bot', kind: 'vane', cx: 590, cy: 405, length: 105, angle: -0.45, rotatable: true, minAngle: -0.95, maxAngle: 0.95 },
       { id: 'l3_back', kind: 'stone', cx: 1005, cy: 320, length: 340, angle: Math.PI / 2 }
     ],
     hearths: [
-      { id: 'H1', label: 'North Forge', x: 800, y: 155, initialTemp: 72, decayRate: 3.6 },
-      { id: 'H2', label: 'Eddy Core', x: 690, y: 320, initialTemp: 74, decayRate: 3.8 },
-      { id: 'H3', label: 'South Forge', x: 800, y: 485, initialTemp: 72, decayRate: 3.6 }
+      { id: 'H1', label: 'North Forge', x: 825, y: 155, initialTemp: 72, decayRate: 3.7 },
+      { id: 'H2', label: 'Eddy Core', x: 735, y: 320, initialTemp: 72, decayRate: 3.9 },
+      { id: 'H3', label: 'South Forge', x: 825, y: 485, initialTemp: 72, decayRate: 3.7 }
     ],
-    links: [['H1', 'H2'], ['H2', 'H3']],
+    links: [['H1', 'H2'], ['H2', 'H3'], ['H1', 'H3']],
     floodgates: [
-      { id: 'l3_silt_mid', x: 430, y: 320, radius: 26, mode: 'static', penalty: 18 }
+      { id: 'l3_silt_mid', x: 420, y: 320, radius: 26, mode: 'patrol', period: 5.5, moveDx: 0, moveDy: 55, penalty: 18 },
+      { id: 'l3_silt_far', x: 905, y: 320, radius: 24, mode: 'cyclic', period: 6.0, phase: 1.5, penalty: 18 }
     ]
   };
 })(window.HydraBellows = window.HydraBellows || {});
