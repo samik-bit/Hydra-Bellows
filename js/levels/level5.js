@@ -47,6 +47,16 @@
       { id: 'H5', label: 'Crown Lower', x: 905, y: 425, initialTemp: 72, decayRate: 3.9 }
     ],
     links: [['H1', 'H3'], ['H2', 'H3'], ['H1', 'H4'], ['H2', 'H5'], ['H4', 'H5'], ['H3', 'H4'], ['H3', 'H5']],
-    floodgates: []
+    surgeConfig: {
+      enabled: true,
+      period: 11.0,
+      duration: 2.6,
+      extraDecay: 1.9
+    },
+    floodgates: [
+      { id: 'l5_g1', x: 500, y: 245, radius: 24, mode: 'cyclic', period: 5.0, phase: 0.0, penalty: 20 },
+      { id: 'l5_g2', x: 500, y: 395, radius: 24, mode: 'cyclic', period: 5.0, phase: 2.5, penalty: 20 },
+      { id: 'l5_g3', x: 800, y: 320, radius: 26, mode: 'patrol', period: 5.4, moveDx: 0, moveDy: 85, penalty: 22 }
+    ]
   };
 })(window.HydraBellows = window.HydraBellows || {});
