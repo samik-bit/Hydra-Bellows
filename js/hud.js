@@ -4,15 +4,11 @@
   class HudController {
     constructor() {
       this.elLevelTitle = document.getElementById('hudLevelTitle');
-      this.elSustainText = document.getElementById('hudSustainText');
-      this.elSustainFill = document.getElementById('hudSustainFill');
       this.elBladderName = document.getElementById('hudBladderName');
       this.elBladderText = document.getElementById('hudBladderText');
       this.elBladderFill = document.getElementById('hudBladderFill');
       this.elHearthsStatus = document.getElementById('hudHearthsStatus');
       this.elHearthPips = document.getElementById('hudHearthPips');
-      this.elReboundStats = document.getElementById('hudReboundStats');
-      this.elStatusPill = document.getElementById('hudStatusPill');
       this.elGuideBanner = document.getElementById('guideBanner');
       this.elGuideText = document.getElementById('guideBannerText');
     }
@@ -28,11 +24,6 @@
     }
 
     update(state) {
-      const sustainTarget = state.sustainTarget || 24;
-      const sustainPct = Math.min(100, (state.sustainTimer / sustainTarget) * 100);
-      this.elSustainText.textContent = `${state.sustainTimer.toFixed(1)}s / ${sustainTarget.toFixed(0)}s`;
-      this.elSustainFill.style.width = `${sustainPct.toFixed(1)}%`;
-
       if (state.bellows) {
         const b = state.bellows.activeBladder;
         const countLabel = state.bellows.bladders.length > 1
@@ -80,17 +71,6 @@
           }
           pip.title = `${h.label}: ${Math.round(h.temp)}°C`;
         }
-      }
-
-      this.elReboundStats.textContent = `${state.stats.indirectHits} hits · x${state.stats.streak}`;
-      if (state.surgeActive) {
-        this.elStatusPill.textContent = 'HEAT SURGE!';
-        this.elStatusPill.style.color = '#ff7b61';
-        this.elStatusPill.style.borderColor = 'rgba(255, 95, 71, 0.7)';
-      } else {
-        this.elStatusPill.textContent = 'INDIRECT ONLY';
-        this.elStatusPill.style.color = '#ffc870';
-        this.elStatusPill.style.borderColor = 'rgba(255, 184, 77, 0.45)';
       }
     }
   }

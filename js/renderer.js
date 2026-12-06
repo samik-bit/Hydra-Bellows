@@ -28,6 +28,7 @@
       this.drawBellows(ctx, state.bellows);
       this.drawPulses(ctx, state.pulses);
       this.drawParticles(ctx, state.particles);
+      this.drawStageTimer(ctx, state);
     }
 
     drawDeltaBackdrop(ctx, W, H, surgeActive) {
@@ -535,6 +536,27 @@
         ctx.textAlign = 'center';
         ctx.fillText(tx.text, tx.x, tx.y);
       }
+      ctx.restore();
+    }
+
+    drawStageTimer(ctx, state) {
+      if (state.gameState !== HB.GAME_STATES.PLAYING) return;
+      const target = state.sustainTarget || 20;
+      const timer = state.sustainTimer || 0;
+      ctx.save();
+      ctx.fillStyle = 'rgba(11, 24, 34, 0.78)';
+      ctx.strokeStyle = 'rgba(224, 170, 83, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(16, HB.CANVAS_HEIGHT - 36, 176, 24, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#e0aa53';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`SUSTAIN GOAL: ${timer.toFixed(1)}s / ${target}s`, 26, HB.CANVAS_HEIGHT - 24);
       ctx.restore();
     }
   }

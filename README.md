@@ -36,3 +36,10 @@ Open `index.html` directly in any modern browser, or serve via a local static se
 python -m http.server 8080
 ```
 Then visit `http://localhost:8080`.
+
+## Validation & Engineering Log
+Run the geometry and indirect-rebound reachability validator across all 5 levels:
+```bash
+python tests/validate_levels.py
+```
+See [PHASES.md](PHASES.md) for the complete 20-phase, 40-commit engineering log.

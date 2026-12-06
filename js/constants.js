@@ -63,6 +63,7 @@
   };
 
   HB.GAME_STATES = {
+    INTRO: 'INTRO',
     MENU: 'MENU',
     PLAYING: 'PLAYING',
     PAUSED: 'PAUSED',

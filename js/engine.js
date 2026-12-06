@@ -164,7 +164,7 @@
         e.preventDefault();
       }
 
-      if (code === 'KeyR' && this.currentLevel && this.gameState !== STATES.MENU) {
+      if (code === 'KeyR' && this.currentLevel && this.gameState !== STATES.MENU && this.gameState !== STATES.INTRO) {
         this.restartLevel();
         return;
       }

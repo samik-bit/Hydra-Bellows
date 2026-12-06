@@ -25,7 +25,7 @@ This document records the 20-phase, 40-commit build progression of **G1320: Hydr
 | **17** | Level 5: Grand Hydra Furnace | Design 5-hearth masterwork pentad layout | Add heat-surge waves & `LevelRegistry` |
 | **18** | Menus, Restart & Persistence | Wire Level Select, Win/Lose, & `R` restart | Add `localStorage` grade & streak saves |
 | **19** | Verification & Geometry Polish | Add `tests/validate_levels.py` validator | Refine Level 3–5 rebound reachability |
-| **20** | Documentation & Release | Document 20-phase roadmap in `PHASES.md` | Polish HUD banner layout & v1.0.0 release |
+| **20** | Documentation & Release | Document 20-phase roadmap in `PHASES.md` | Add pre-game Rules/Steps briefing, sequential stage locks, minimal HUD & v1.0.0 release |
 
 ## Verification Summary
 - `python tests/validate_levels.py`: verifies all 21 script tags in `index.html` exist on disk and confirms every hearth across Levels 1–5 has valid indirect-rebound ray paths from the bellows nozzle.
