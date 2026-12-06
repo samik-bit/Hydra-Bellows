@@ -31,12 +31,12 @@
       { id: 'l5_j3', x: 760, y: 320, radius: 24, boostMultiplier: 1.55 }
     ],
     walls: [
-      { id: 'l5_top1', kind: 'brass', cx: 330, cy: 62, length: 210, angle: 0.22 },
-      { id: 'l5_top2', kind: 'brass', cx: 740, cy: 62, length: 210, angle: -0.16 },
-      { id: 'l5_bot1', kind: 'brass', cx: 330, cy: 578, length: 210, angle: -0.22 },
-      { id: 'l5_bot2', kind: 'brass', cx: 740, cy: 578, length: 210, angle: 0.16 },
-      { id: 'l5_vane1', kind: 'vane', cx: 380, cy: 230, length: 95, angle: 0.3, rotatable: true, minAngle: -1.0, maxAngle: 1.0 },
-      { id: 'l5_vane2', kind: 'vane', cx: 380, cy: 410, length: 95, angle: -0.3, rotatable: true, minAngle: -1.0, maxAngle: 1.0 },
+      { id: 'l5_top1', kind: 'brass', cx: 330, cy: 62, length: 230, angle: 0.25 },
+      { id: 'l5_top2', kind: 'brass', cx: 740, cy: 62, length: 220, angle: 0.22 },
+      { id: 'l5_bot1', kind: 'brass', cx: 330, cy: 578, length: 230, angle: -0.25 },
+      { id: 'l5_bot2', kind: 'brass', cx: 740, cy: 578, length: 220, angle: -0.22 },
+      { id: 'l5_vane1', kind: 'vane', cx: 400, cy: 235, length: 105, angle: 0.04, rotatable: true, minAngle: -1.0, maxAngle: 1.0 },
+      { id: 'l5_vane2', kind: 'vane', cx: 400, cy: 405, length: 105, angle: -0.04, rotatable: true, minAngle: -1.0, maxAngle: 1.0 },
       { id: 'l5_back', kind: 'brass', cx: 1030, cy: 320, length: 420, angle: Math.PI / 2 }
     ],
     hearths: [

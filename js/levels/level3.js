@@ -30,10 +30,10 @@
       { id: 'l3_j_bot', x: 540, y: 495, radius: 26, boostMultiplier: 1.55 }
     ],
     walls: [
-      { id: 'l3_top', kind: 'brass', cx: 380, cy: 70, length: 220, angle: 0.18 },
-      { id: 'l3_bot', kind: 'brass', cx: 380, cy: 570, length: 220, angle: -0.18 },
-      { id: 'l3_vane_top', kind: 'vane', cx: 590, cy: 235, length: 105, angle: 0.45, rotatable: true, minAngle: -0.95, maxAngle: 0.95 },
-      { id: 'l3_vane_bot', kind: 'vane', cx: 590, cy: 405, length: 105, angle: -0.45, rotatable: true, minAngle: -0.95, maxAngle: 0.95 },
+      { id: 'l3_top', kind: 'brass', cx: 380, cy: 70, length: 240, angle: 0.24 },
+      { id: 'l3_bot', kind: 'brass', cx: 380, cy: 570, length: 240, angle: -0.24 },
+      { id: 'l3_vane_top', kind: 'vane', cx: 565, cy: 225, length: 110, angle: 0.28, rotatable: true, minAngle: -0.95, maxAngle: 0.95 },
+      { id: 'l3_vane_bot', kind: 'vane', cx: 565, cy: 415, length: 110, angle: -0.28, rotatable: true, minAngle: -0.95, maxAngle: 0.95 },
       { id: 'l3_back', kind: 'stone', cx: 1005, cy: 320, length: 340, angle: Math.PI / 2 }
     ],
     hearths: [

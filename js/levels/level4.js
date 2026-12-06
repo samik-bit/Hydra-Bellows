@@ -31,10 +31,10 @@
       { id: 'l4_j_bot', x: 760, y: 520, radius: 22, boostMultiplier: 1.45 }
     ],
     walls: [
-      { id: 'l4_top_l', kind: 'brass', cx: 340, cy: 66, length: 200, angle: 0.22 },
-      { id: 'l4_top_r', kind: 'stone', cx: 740, cy: 66, length: 200, angle: -0.15 },
-      { id: 'l4_bot_l', kind: 'brass', cx: 340, cy: 574, length: 200, angle: -0.22 },
-      { id: 'l4_bot_r', kind: 'stone', cx: 740, cy: 574, length: 200, angle: 0.15 },
+      { id: 'l4_top_l', kind: 'brass', cx: 340, cy: 66, length: 220, angle: 0.24 },
+      { id: 'l4_top_r', kind: 'stone', cx: 740, cy: 66, length: 220, angle: 0.24 },
+      { id: 'l4_bot_l', kind: 'brass', cx: 340, cy: 574, length: 220, angle: -0.24 },
+      { id: 'l4_bot_r', kind: 'stone', cx: 740, cy: 574, length: 220, angle: -0.24 },
       { id: 'l4_vane_c', kind: 'vane', cx: 430, cy: 320, length: 125, angle: 0.35, rotatable: true, minAngle: -1.1, maxAngle: 1.1 },
       { id: 'l4_back', kind: 'brass', cx: 1020, cy: 320, length: 360, angle: Math.PI / 2 }
     ],
