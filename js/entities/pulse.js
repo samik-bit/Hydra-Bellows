@@ -63,6 +63,29 @@
         this.alive = false;
       }
     }
+
+    registerRebound(wallId, restitution) {
+      this.bounces += 1;
+      this.lastWallId = wallId;
+      this.lastWallTimer = 0.04;
+      if (restitution > 1.0) {
+        this.heatMultiplier *= 1.08;
+      }
+      if (this.bounces > this.maxBounces) {
+        this.alive = false;
+      }
+    }
+
+    isIndirectQualified() {
+      return this.bounces >= 1;
+    }
+
+    computeThermalPayload() {
+      if (!this.isIndirectQualified()) return 0;
+      const base = HB.HEARTH.reboundBaseHeat * (0.72 + this.powerRatio * 0.58);
+      const extraBounceBonus = 1 + Math.max(0, this.bounces - 1) * HB.HEARTH.multiBounceBonus;
+      return base * extraBounceBonus * this.heatMultiplier;
+    }
   }
 
   HB.Entities = HB.Entities || {};
