@@ -35,10 +35,13 @@
       { id: 'l2_back_bot', kind: 'brass', cx: 995, cy: 445, length: 170, angle: -1.32 }
     ],
     hearths: [
-      { id: 'H1', label: 'Upper Split Hearth', x: 850, y: 165, initialTemp: 72, decayRate: 3.4 },
-      { id: 'H2', label: 'Lower Split Hearth', x: 850, y: 475, initialTemp: 72, decayRate: 3.4 }
+      { id: 'H1', label: 'Upper Split Hearth', x: 850, y: 165, initialTemp: 70, decayRate: 3.7 },
+      { id: 'H2', label: 'Lower Split Hearth', x: 850, y: 475, initialTemp: 70, decayRate: 3.7 }
     ],
     links: [['H1', 'H2']],
-    floodgates: []
+    floodgates: [
+      { id: 'l2_gate_top', x: 540, y: 205, radius: 26, mode: 'cyclic', period: 5.4, phase: 0, penalty: 16 },
+      { id: 'l2_gate_bot', x: 540, y: 435, radius: 26, mode: 'cyclic', period: 5.4, phase: 2.7, penalty: 16 }
+    ]
   };
 })(window.HydraBellows = window.HydraBellows || {});
