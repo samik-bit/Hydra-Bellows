@@ -52,6 +52,58 @@
     }
   }
 
+  class HearthNetwork {
+    constructor(hearthConfigs, linkPairs, linkRate) {
+      this.hearths = hearthConfigs.map((cfg) => new ForgeHearth(cfg));
+      this.map = new Map();
+      this.hearths.forEach((h) => this.map.set(h.id, h));
+      this.links = (linkPairs || []).map(
+        ([a, b]) => new HB.Entities.ThermalLink(a, b, linkRate)
+      );
+      this.surgeTimer = 0;
+    }
+
+    update(dt, surgeConfig) {
+      let extraDecay = 0;
+      let surgeActive = false;
+      if (surgeConfig && surgeConfig.enabled) {
+        this.surgeTimer += dt;
+        const cycle = surgeConfig.period || 10;
+        const pos = this.surgeTimer % cycle;
+        if (pos > cycle - (surgeConfig.duration || 2.8)) {
+          extraDecay = surgeConfig.extraDecay || 2.2;
+          surgeActive = true;
+        }
+      }
+
+      for (let i = 0; i < this.hearths.length; i++) {
+        this.hearths[i].update(dt, extraDecay);
+      }
+      for (let i = 0; i < this.links.length; i++) {
+        this.links[i].update(dt, this.map);
+      }
+      return { surgeActive };
+    }
+
+    allLit() {
+      return this.hearths.every((h) => h.isLit());
+    }
+
+    anyExtinguished() {
+      return this.hearths.find((h) => h.isExtinguished()) || null;
+    }
+
+    litCount() {
+      return this.hearths.reduce((acc, h) => acc + (h.isLit() ? 1 : 0), 0);
+    }
+
+    averageTemp() {
+      if (!this.hearths.length) return 0;
+      return this.hearths.reduce((sum, h) => sum + h.temp, 0) / this.hearths.length;
+    }
+  }
+
   HB.Entities = HB.Entities || {};
   HB.Entities.ForgeHearth = ForgeHearth;
+  HB.Entities.HearthNetwork = HearthNetwork;
 })(window.HydraBellows = window.HydraBellows || {});
