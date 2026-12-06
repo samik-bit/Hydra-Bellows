@@ -27,6 +27,13 @@
       }
 
       this.hitFlash = 0;
+      this.rotatable = Boolean(config.rotatable || this.kind === 'vane');
+      this.baseAngle = this.angle;
+      this.minAngle = config.minAngle !== undefined ? config.minAngle : this.baseAngle - 0.75;
+      this.maxAngle = config.maxAngle !== undefined ? config.maxAngle : this.baseAngle + 0.75;
+      this.oscillateSpeed = config.oscillateSpeed || 0;
+      this.oscillateAmp = config.oscillateAmp || 0;
+      this.oscillatePhase = config.oscillatePhase || 0;
     }
 
     getEndpoints() {
@@ -41,9 +48,19 @@
       };
     }
 
+    rotate(deltaAngle) {
+      if (!this.rotatable) return false;
+      this.angle = HB.Utils.clamp(this.angle + deltaAngle, this.minAngle, this.maxAngle);
+      return true;
+    }
+
     update(dt) {
       if (this.hitFlash > 0) {
         this.hitFlash = Math.max(0, this.hitFlash - dt * 4.5);
+      }
+      if (this.oscillateSpeed > 0 && this.oscillateAmp > 0) {
+        this.oscillatePhase += dt * this.oscillateSpeed;
+        this.angle = this.baseAngle + Math.sin(this.oscillatePhase) * this.oscillateAmp;
       }
     }
 
