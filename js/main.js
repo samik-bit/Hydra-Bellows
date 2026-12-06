@@ -2,6 +2,32 @@
   'use strict';
 
   const STATES = HB.GAME_STATES;
+  const STORAGE_KEY = 'hydra_bellows_progress_v1';
+  const GRADE_RANK = { S: 3, A: 2, B: 1 };
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : { grades: {}, bestStreaks: {} };
+    } catch (_err) {
+      return { grades: {}, bestStreaks: {} };
+    }
+  }
+
+  function saveStageResult(levelId, grade, streak) {
+    const data = loadProgress();
+    const prev = data.grades[levelId];
+    if (!prev || (GRADE_RANK[grade] || 0) > (GRADE_RANK[prev] || 0)) {
+      data.grades[levelId] = grade;
+    }
+    data.bestStreaks[levelId] = Math.max(data.bestStreaks[levelId] || 0, streak || 0);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (_err) {
+      // Ignore storage quota errors in restricted contexts
+    }
+    return data;
+  }
 
   function boot() {
     const canvas = document.getElementById('gameCanvas');
@@ -39,8 +65,10 @@
     }
 
     function renderLevelCards() {
+      const progress = loadProgress();
       levelGrid.innerHTML = '';
       levels.forEach((lvl) => {
+        const bestGrade = progress.grades[lvl.id];
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'level-card' + (lvl.id === selectedLevelId ? ' selected' : '');
@@ -50,6 +78,7 @@
             <div class="level-card-title">${lvl.title}</div>
           </div>
           <div class="level-card-meta">${lvl.hearths.length} Hearths · ${lvl.sustainTarget}s</div>
+          <div class="level-card-grade">${bestGrade ? `BEST: GRADE ${bestGrade}` : 'UNRANKED'}</div>
         `;
         card.addEventListener('click', () => {
           selectedLevelId = lvl.id;
@@ -78,6 +107,7 @@
           overlayPause.classList.remove('hidden');
         } else if (nextState === STATES.WIN) {
           const grade = eng.computeGrade();
+          saveStageResult(eng.currentLevel.id, grade, eng.stats.bestStreak);
           document.getElementById('winTitle').textContent = `STAGE ${eng.currentLevel.id} CLEARED`;
           document.getElementById('winSummary').textContent =
             `All ${eng.currentLevel.hearths.length} linked hearths sustained for ${eng.sustainTarget}s!`;
