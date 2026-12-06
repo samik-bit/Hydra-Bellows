@@ -1,0 +1,140 @@
+(function (HB) {
+  'use strict';
+
+  const STATES = HB.GAME_STATES;
+
+  function boot() {
+    const canvas = document.getElementById('gameCanvas');
+    const renderer = new HB.CanvasRenderer(canvas);
+    const hud = new HB.HudController();
+    const sound = new HB.SoundEngine();
+
+    const overlayMenu = document.getElementById('overlayMenu');
+    const overlayPause = document.getElementById('overlayPause');
+    const overlayWin = document.getElementById('overlayWin');
+    const overlayLose = document.getElementById('overlayLose');
+    const levelGrid = document.getElementById('levelGrid');
+
+    const btnPlaySelected = document.getElementById('btnPlaySelected');
+    const btnRestart = document.getElementById('btnRestart');
+    const btnMenu = document.getElementById('btnMenu');
+    const btnAudio = document.getElementById('btnAudio');
+    const btnResume = document.getElementById('btnResume');
+    const btnPauseRestart = document.getElementById('btnPauseRestart');
+    const btnPauseLevels = document.getElementById('btnPauseLevels');
+    const btnNextLevel = document.getElementById('btnNextLevel');
+    const btnWinReplay = document.getElementById('btnWinReplay');
+    const btnWinLevels = document.getElementById('btnWinLevels');
+    const btnLoseRetry = document.getElementById('btnLoseRetry');
+    const btnLoseLevels = document.getElementById('btnLoseLevels');
+
+    let selectedLevelId = 1;
+    const levels = HB.LevelRegistry.getAll();
+
+    function hideAllOverlays() {
+      overlayMenu.classList.add('hidden');
+      overlayPause.classList.add('hidden');
+      overlayWin.classList.add('hidden');
+      overlayLose.classList.add('hidden');
+    }
+
+    function renderLevelCards() {
+      levelGrid.innerHTML = '';
+      levels.forEach((lvl) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'level-card' + (lvl.id === selectedLevelId ? ' selected' : '');
+        card.innerHTML = `
+          <div>
+            <div class="level-card-num">STAGE 0${lvl.id}</div>
+            <div class="level-card-title">${lvl.title}</div>
+          </div>
+          <div class="level-card-meta">${lvl.hearths.length} Hearths · ${lvl.sustainTarget}s</div>
+        `;
+        card.addEventListener('click', () => {
+          selectedLevelId = lvl.id;
+          renderLevelCards();
+        });
+        card.addEventListener('dblclick', () => {
+          selectedLevelId = lvl.id;
+          startLevel(selectedLevelId);
+        });
+        levelGrid.appendChild(card);
+      });
+    }
+
+    const engine = new HB.GameEngine(canvas, renderer, hud, sound, {
+      onMuteChange(muted) {
+        btnAudio.textContent = muted ? '🔇' : '🔊';
+      },
+      onStateChange(nextState, eng) {
+        hideAllOverlays();
+        if (nextState === STATES.MENU) {
+          renderLevelCards();
+          overlayMenu.classList.remove('hidden');
+        } else if (nextState === STATES.PAUSED) {
+          document.getElementById('pauseStageDesc').textContent =
+            `Stage ${eng.currentLevel.id}: ${eng.currentLevel.title} — ${eng.currentLevel.description}`;
+          overlayPause.classList.remove('hidden');
+        } else if (nextState === STATES.WIN) {
+          const grade = eng.computeGrade();
+          document.getElementById('winTitle').textContent = `STAGE ${eng.currentLevel.id} CLEARED`;
+          document.getElementById('winSummary').textContent =
+            `All ${eng.currentLevel.hearths.length} linked hearths sustained for ${eng.sustainTarget}s!`;
+          document.getElementById('winStats').innerHTML = `
+            <div class="stat-box"><span>GRADE</span><strong>${grade}</strong></div>
+            <div class="stat-box"><span>INDIRECT HITS</span><strong>${eng.stats.indirectHits}</strong></div>
+            <div class="stat-box"><span>BEST STREAK</span><strong>x${eng.stats.bestStreak}</strong></div>
+          `;
+          btnNextLevel.style.display = eng.currentLevel.id < levels.length ? 'inline-block' : 'none';
+          overlayWin.classList.remove('hidden');
+        } else if (nextState === STATES.LOSE) {
+          document.getElementById('loseSummary').textContent = eng.loseReason;
+          document.getElementById('loseStats').innerHTML = `
+            <div class="stat-box"><span>SUSTAINED</span><strong>${eng.sustainTimer.toFixed(1)}s</strong></div>
+            <div class="stat-box"><span>INDIRECT HITS</span><strong>${eng.stats.indirectHits}</strong></div>
+            <div class="stat-box"><span>SILT CLOGS</span><strong>${eng.stats.siltClogs}</strong></div>
+          `;
+          overlayLose.classList.remove('hidden');
+        }
+      }
+    });
+
+    function startLevel(id) {
+      selectedLevelId = id;
+      engine.loadLevel(HB.LevelRegistry.getById(id));
+    }
+
+    // Input wiring
+    canvas.addEventListener('mousemove', (e) => engine.handlePointerMove(e.clientX, e.clientY));
+    canvas.addEventListener('mousedown', (e) => engine.handlePointerDown(e.button, e.clientX, e.clientY));
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    window.addEventListener('mouseup', (e) => engine.handlePointerUp(e.button));
+    window.addEventListener('keydown', (e) => engine.handleKeyDown(e));
+    window.addEventListener('keyup', (e) => engine.handleKeyUp(e));
+
+    // UI button wiring
+    btnPlaySelected.addEventListener('click', () => startLevel(selectedLevelId));
+    btnRestart.addEventListener('click', () => engine.restartLevel());
+    btnMenu.addEventListener('click', () => engine.setGameState(STATES.MENU));
+    btnAudio.addEventListener('click', () => {
+      const muted = sound.toggleMute();
+      btnAudio.textContent = muted ? '🔇' : '🔊';
+    });
+    btnResume.addEventListener('click', () => engine.setGameState(STATES.PLAYING));
+    btnPauseRestart.addEventListener('click', () => engine.restartLevel());
+    btnPauseLevels.addEventListener('click', () => engine.setGameState(STATES.MENU));
+    btnNextLevel.addEventListener('click', () => startLevel(Math.min(levels.length, selectedLevelId + 1)));
+    btnWinReplay.addEventListener('click', () => engine.restartLevel());
+    btnWinLevels.addEventListener('click', () => engine.setGameState(STATES.MENU));
+    btnLoseRetry.addEventListener('click', () => engine.restartLevel());
+    btnLoseLevels.addEventListener('click', () => engine.setGameState(STATES.MENU));
+
+    // Preview background with Level 1 behind Menu
+    engine.loadLevel(HB.LevelRegistry.getById(1));
+    engine.setGameState(STATES.MENU);
+    engine.startLoop();
+  }
+
+  window.addEventListener('DOMContentLoaded', boot);
+})(window.HydraBellows = window.HydraBellows || {});
